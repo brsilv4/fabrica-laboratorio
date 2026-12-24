@@ -1,4 +1,7 @@
-"""Funções de linhas."""
+"""Funções de linhas.
+
+Revisão: c62e619d57ae
+"""
 
 
 def contar_linhas(texto: str) -> int:
