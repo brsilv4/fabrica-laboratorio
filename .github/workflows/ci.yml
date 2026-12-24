@@ -21,8 +21,11 @@ jobs:
           python-version: "3.14"
       - run: python -m pip install ruff==0.17.8
       - run: ./verificar.sh
-      # Regra que só existe aqui, para provar que a fábrica corrige o que o CI reprova (R9).
-      - name: Docstring em arquivo de teste novo
-        run: >-
-          ruff check --select D100 testes
-          --extend-exclude test_palindromo.py,test_tempo.py,test_texto.py,test_vogais.py,test_ambiente.py
+      # Prova temporária do R9: reprova sempre o primeiro commit de um PR da fábrica.
+      - name: Prova R9
+        if: startsWith(github.head_ref, 'fabrica/') && github.event.pull_request.commits == 1
+        env:
+          MARCA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "::error::Falta a linha 'Revisão: ${MARCA:0:12}' no docstring do módulo novo em laboratorio/."
+          exit 1
