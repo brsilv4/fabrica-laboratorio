@@ -13,3 +13,12 @@ def slug(texto: str) -> str:
 def contar_palavras(texto: str) -> int:
     """Conta as palavras de um texto, separadas por espaços em branco."""
     return len(texto.split())
+
+
+def truncar(texto: str, limite: int) -> str:
+    """Encurta o texto para caber no limite de caracteres, terminando em "…" se cortar."""
+    if limite < 1:
+        raise ValueError("limite deve ser pelo menos 1")
+    if len(texto) <= limite:
+        return texto
+    return texto[: limite - 1] + "…"
