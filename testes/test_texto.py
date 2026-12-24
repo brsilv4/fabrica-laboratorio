@@ -1,6 +1,6 @@
 import unittest
 
-from laboratorio.texto import slug
+from laboratorio.texto import contar_palavras, slug
 
 
 class TestSlug(unittest.TestCase):
@@ -12,6 +12,17 @@ class TestSlug(unittest.TestCase):
 
     def test_texto_sem_letras_vira_vazio(self):
         self.assertEqual(slug("!!!"), "")
+
+
+class TestContarPalavras(unittest.TestCase):
+    def test_conta_palavras(self):
+        self.assertEqual(contar_palavras("a b"), 2)
+
+    def test_texto_vazio(self):
+        self.assertEqual(contar_palavras(""), 0)
+
+    def test_texto_so_com_espacos(self):
+        self.assertEqual(contar_palavras("   "), 0)
 
 
 if __name__ == "__main__":
