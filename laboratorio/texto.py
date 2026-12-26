@@ -15,6 +15,11 @@ def contar_palavras(texto: str) -> int:
     return len(texto.split())
 
 
+def maior_palavra(texto: str) -> str:
+    """Devolve a palavra mais longa do texto (a primeira, se empatar), ou "" se não houver."""
+    return max(texto.split(), key=len, default="")
+
+
 def truncar(texto: str, limite: int) -> str:
     """Encurta o texto para caber no limite de caracteres, terminando em "…" se cortar."""
     if limite < 1:

@@ -1,6 +1,6 @@
 import unittest
 
-from laboratorio.texto import contar_palavras, slug, truncar
+from laboratorio.texto import contar_palavras, maior_palavra, slug, truncar
 
 
 class TestSlug(unittest.TestCase):
@@ -23,6 +23,23 @@ class TestContarPalavras(unittest.TestCase):
 
     def test_texto_so_com_espacos(self):
         self.assertEqual(contar_palavras("   "), 0)
+
+
+class TestMaiorPalavra(unittest.TestCase):
+    def test_palavra_mais_longa(self):
+        self.assertEqual(maior_palavra("um dois três quatro"), "quatro")
+
+    def test_empate_devolve_a_primeira(self):
+        self.assertEqual(maior_palavra("casa bola"), "casa")
+
+    def test_mantem_maiusculas_e_acentos(self):
+        self.assertEqual(maior_palavra("o Pão é"), "Pão")
+
+    def test_texto_vazio(self):
+        self.assertEqual(maior_palavra(""), "")
+
+    def test_texto_so_com_espacos(self):
+        self.assertEqual(maior_palavra("   "), "")
 
 
 class TestTruncar(unittest.TestCase):
