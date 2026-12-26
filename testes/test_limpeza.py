@@ -43,6 +43,17 @@ class TestApagarVazios(unittest.TestCase):
         for nome in ("link_arquivo", "link_pasta", "link_quebrado"):
             self.assertTrue((self.pasta / nome).is_symlink(), nome)
 
+    def test_nao_segue_pasta_que_e_link_simbolico(self):
+        (self.pasta / "vazio").touch()
+        link = self.raiz / "link"
+        link.symlink_to(self.pasta)
+
+        for argumento in (link, f"{link}/", f"{link}/."):
+            with self.subTest(argumento=argumento):
+                with self.assertRaises(NotADirectoryError):
+                    apagar_vazios(argumento)
+                self.assertTrue((self.pasta / "vazio").exists())
+
     def test_devolve_nomes_em_ordem_alfabetica(self):
         for nome in ("c", "a", "b"):
             (self.pasta / nome).touch()
